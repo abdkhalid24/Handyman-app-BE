@@ -24,6 +24,21 @@ const categoryRequests = async (req, res) => {
 
 }
 
+const singleRequest = async (req, res) => {
+    try {
+        const provider = await Provider.findById(req.params.id).populate(
+            "userId",
+            "firstName email"
+        )
+        res.send(provider)
+    }
+    catch (error) {
+        console.log(error)
+    }
+}
+
 module.exports = {
     categoriesList,
+    categoryRequests,
+    singleRequest
 }
