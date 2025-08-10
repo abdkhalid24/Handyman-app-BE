@@ -13,6 +13,16 @@ const categoriesList = async (res, res) => {
     }   
 }
 
+const categoryRequests = async (req, res) => {
+    try {
+        const provider = await Provider.find(req.body.categories)
+        res.send(provider)
+    }
+    catch (error) {
+        console.log(error)
+    }
+
+}
 
 module.exports = {
     categoriesList,
